@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Share your ideas, publish blog posts and join the conversation.">
+  <title>InkSpace — Blog Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">i</span> InkSpace</a>
+    <div class="nav-right">
+      <span id="welcome" class="welcome"></span>
+      <button id="loginNav" class="btn btn-light">Log in</button>
+      <button id="registerNav" class="btn btn-primary">Get started</button>
+      <button id="logoutBtn" class="btn btn-light hidden">Log out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">THOUGHTS WORTH SHARING</p>
+        <h1>Ideas grow when<br><em>we share them.</em></h1>
+        <p class="hero-sub">A little corner of the internet for stories, ideas and conversations.</p>
+        <button id="heroWrite" class="btn btn-primary btn-large">Write your first story <span>↗</span></button>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-card card-back"></div><div class="art-card card-front">
+          <span class="art-tag">YOUR NEXT BIG IDEA</span><div class="art-lines"></div><div class="art-lines short"></div><div class="art-sun"></div>
+        </div>
+        <span class="spark spark-one">✳</span><span class="spark spark-two">✦</span>
+      </div>
+    </section>
+
+    <section class="feed-section">
+      <div class="section-heading"><div><p class="eyebrow">THE COMMUNITY</p><h2>Latest stories</h2></div><span id="postTotal" class="post-total">0 stories</span></div>
+      <div id="posts" class="post-grid"></div>
+      <div id="emptyState" class="empty-state hidden"><div class="empty-icon">✎</div><h3>No stories yet</h3><p>Be the first to share an idea with the community.</p><button class="btn btn-primary" id="emptyWrite">Create a post</button></div>
+    </section>
+  </main>
+
+  <footer><span class="brand"><span class="brand-mark">i</span> InkSpace</span><span>Made for ideas and conversations.</span></footer>
+
+  <div id="authModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="close-btn" data-close="authModal" aria-label="Close">×</button>
+      <p class="eyebrow">JOIN THE COMMUNITY</p><h2 id="authTitle">Welcome back</h2><p id="authSubtitle" class="muted">Log in to continue writing.</p>
+      <form id="authForm">
+        <div id="usernameField" class="field hidden"><label for="authUsername">Username</label><input id="authUsername" minlength="2" placeholder="Your name"></div>
+        <div class="field"><label for="authEmail">Email</label><input id="authEmail" type="email" required placeholder="you@example.com"></div>
+        <div class="field"><label for="authPassword">Password</label><input id="authPassword" type="password" minlength="6" required placeholder="At least 6 characters"></div>
+        <button class="btn btn-primary btn-full" id="authSubmit">Log in</button>
+      </form>
+      <p class="switch-auth"><span id="switchText">New here?</span> <button id="switchAuth" class="text-btn">Create an account</button></p>
+      <p id="authMessage" class="form-message"></p>
+    </div>
+  </div>
+
+  <div id="editorModal" class="modal hidden">
+    <div class="modal-card editor-card">
+      <button class="close-btn" data-close="editorModal" aria-label="Close">×</button>
+      <p class="eyebrow">YOUR SPACE TO CREATE</p><h2 id="editorTitle">Write a story</h2>
+      <form id="postForm">
+        <div class="field"><label for="postTitle">Title</label><input id="postTitle" required minlength="3" maxlength="120" placeholder="Give your story a title"></div>
+        <div class="field"><label for="postContent">Your story</label><textarea id="postContent" required minlength="5" rows="8" placeholder="Start writing..."></textarea></div>
+        <button class="btn btn-primary btn-full" id="savePost">Publish story</button>
+        <p id="postMessage" class="form-message"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
